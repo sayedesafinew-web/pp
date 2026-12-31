@@ -28,6 +28,19 @@ flutter pub get
 flutter run
 ```
 
+## APK جوړول (GitHub Actions)
+
+دا پروژه د GitHub Actions ورک‌فلو لري چې په اتوماتیک ډول **Release APK** جوړوي.
+
+### څنګه APK ترلاسه کړئ؟
+
+1. [Actions](https://github.com/sayedesafinew-web/pp/actions) ټب ته لاړ شئ
+2. **Build Flutter APK** ورک‌فلو وټاکئ
+3. کله چې بشپړ شي، د **Artifacts** برخه کې `app-release-apk` ډاونلوډ کړئ
+
+همدا راز تاسو کولی شئ لاسي یې چل کړئ:
+- Actions → Build Flutter APK → **Run workflow**
+
 ## د ویډیو URL بدلول
 
 په `lib/main.dart` فایل کې د `videoUrl` متغیر بدل کړئ:
