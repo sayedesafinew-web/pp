@@ -33,6 +33,22 @@ jobs:
         run: |
           flutter create . --project-name video_player_app --org com.example --platforms android
 
+      - name: Add Android storage permissions
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+
+          # د <application> څخه مخکې اجازتونه اضافه کړه
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>' "$MANIFEST"
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>' "$MANIFEST"
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>' "$MANIFEST"
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>' "$MANIFEST"
+
+          # requestLegacyExternalStorage د Android 10 لپاره
+          sed -i 's/<application/<application android:requestLegacyExternalStorage="true"/' "$MANIFEST"
+
+          echo "=== AndroidManifest.xml (permissions) ==="
+          grep -E 'uses-permission|requestLegacy' "$MANIFEST" || true
+
       - name: Install dependencies
         run: flutter pub get
 
